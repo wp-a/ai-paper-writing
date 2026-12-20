@@ -56,6 +56,19 @@ explanation a reviewer could raise, and the one control to run next.
 
 Still planning your study? Start with the research question and the test that could change your mind. The [fillable worksheet](assets/five-dimension-template.md) has Chinese guidance and English abstract examples.
 
+### Why is the method hard to follow?
+
+Hide the module names. “Multi-granularity consistency calibration” gives readers little reason to care. “The 250 ml and 500 ml bottles look almost identical, so an image search can rank the wrong size first” explains why the model might need the size in the product title. [See the worked example in Chinese with an English method overview](references/clarity.md).
+
+```text
+Use $ai-paper-writing to read this paper as a colleague new to the project.
+Discuss only; do not edit files. Quote the passages where the argument skips
+a step and explain what is missing. What information does each module use,
+what decision does it change, and which experiment answers the opening question?
+```
+
+For a rewrite, specify the section and language: “Rewrite only the English method overview. Explain the problem and each module’s role. Keep the official names and leave equations in the detailed sections.”
+
 ## Write with WPIRONMAN
 
 Choose a workspace based on where you keep your evidence.
