@@ -4,6 +4,11 @@
 
 **Turn experiment logs into a claim you can defend.** An agent skill for framing AI research, checking ablations, drafting papers and answering reviewers. Includes a standalone LaTeX preflight CLI.
 
+> [!TIP]
+> **🚀 [WPIRONMAN AI Gateway · Get an API key](https://api.wpironman.top)　｜　[WPIRONMAN Chat · Open the workspace](https://chat.wpironman.top)**
+>
+> Use the gateway to work with code and LaTeX in your editor, or open Chat to try the example with just a results table. Optional for both workflows. [Setup and writing prompts →](#write-with-wpironman)
+
 ![Illustrative ablation: the baseline rises from 70.0% to 71.4% on the new training set. The new method scores 73.8% on that same set. The full system gains 3.8 points; the matched comparison shows 2.4.](docs/assets/hero-narrative-showcase-en.svg)
 
 **One row changes the abstract.** Run B pairs the old method with the new training set. If all other settings match, you can now report two distinct comparisons.
@@ -51,6 +56,32 @@ explanation a reviewer could raise, and the one control to run next.
 
 Still planning your study? Start with the research question and the test that could change your mind. The [fillable worksheet](assets/five-dimension-template.md) has Chinese guidance and English abstract examples.
 
+## Write with WPIRONMAN
+
+Choose a workspace based on where you keep your evidence.
+
+| Your materials | Starting point | How to use it |
+| --- | --- | --- |
+| Code, logs and LaTeX in a project | **[WPIRONMAN AI Gateway](https://api.wpironman.top)** | Create an API key, select an available model and configure a compatible client. Install this skill and point the agent at the relevant files to trace a number in the abstract back to a table row and a run configuration. |
+| A PDF, screenshot or reviewer comment | **[WPIRONMAN Chat](https://chat.wpironman.top)** | Choose a model that supports your file type. Upload the material or paste the text, then use the same conversation to refine the claim and draft a response. [Illustrated guide](https://www.wpironman.top/2026/07/wpironman-chat-launch-guide/) |
+
+**API setup.** In a client that supports custom OpenAI-compatible endpoints, set the base URL to `https://api.wpironman.top/v1`. Enter an API key from the console and an available model ID. Choose a protocol supported by both. Keep the key in the client. Neither the skill nor the local preflight script needs a gateway key.
+
+**Browser example.** Paste these prompts into [WPIRONMAN Chat](https://chat.wpironman.top) one at a time, starting with a results table. This uses the material you supply and requires no skill installation. Use a local agent for repository access.
+
+```text
+1. Write the strongest sentence this table supports. Identify the rows,
+controls and difference. Flag any comparison that changes both method and data.
+
+2. Give me a rival explanation that also fits the results. With one extra run,
+what should I hold fixed and what should I change?
+
+3. Draft an 80-word reply to the reviewer using only the available evidence.
+Do not promise experiments we haven't run.
+```
+
+You can also keep your current model provider. To check prior work, use [Academic Paper Search](https://github.com/wp-a/nature-academic-search) to identify and verify references, then bring the supporting passages back to your writing task.
+
 ## Five dimensions
 
 **If the answer fits in the context window, can the model use it anywhere in that window?** Here is how five questions turn an observation into a paper, illustrated with [a study of long-context models](https://aclanthology.org/2024.tacl-1.9/).
@@ -67,6 +98,16 @@ Draft from question to conclusion. **Review in reverse.** If a rival explanation
 
 [Worksheet and sample abstract](assets/five-dimension-template.md) · [Examples across research areas](references/transfer.md) · [Matching verbs to evidence](references/evidence-review.md#证据能承担哪些动词)
 
+### How much can you say with the evidence you have?
+
+| Evidence | Sentence for the paper | What remains open |
+| --- | --- | --- |
+| Only A and C | *The full configuration gained 3.8 percentage points.* | Both data and method changed. Their individual contributions are unclear. |
+| B and C, with everything except the method held fixed | *On the new training set, changing the method raised exact match by 2.4 points.* | Does the effect transfer to the original data? Run the new method on that set. |
+| Suppose retrieval hits also increased | *The gain is consistent with improved retrieval.* | Two metrics moving together cannot establish the mechanism. |
+
+An abstract that only reports the largest gain can hide the strongest comparison. Lead with the result that answers the reader’s objection.
+
 ## Eight ways to use it
 
 Ask for the deliverable you need. The [skill](SKILL.md) selects the relevant guide. A request to trim one paragraph stays a paragraph edit.
@@ -82,8 +123,7 @@ Ask for the deliverable you need. The [skill](SKILL.md) selects the relevant gui
 | `rebuttal` Answer R2 in 60 words using the table. | [A response keyed to the reviewer’s comments](references/evidence-review.md#作者回复) |
 | `preflight` Check my anonymous submission. | A report separating automated checks, manual review and unresolved items |
 
-<details>
-<summary><strong>See how the same ablation changes the answer to Reviewer 2</strong></summary>
+### Answering Reviewer 2 with the same ablation
 
 > **R2.** Could the gain come entirely from the change in training data?
 
@@ -94,8 +134,6 @@ Ask for the deliverable you need. The [skill](SKILL.md) selects the relevant gui
 **Without run B**, state what remains unresolved:
 
 > **R2.** A and C differ in both method and training data. The 3.8-point gain describes the full configuration. This comparison alone cannot rule out the change in training data as the sole explanation.
-
-</details>
 
 ## LaTeX preflight
 
@@ -111,8 +149,7 @@ A link labeled **Anonymous Repository** can point straight to a lab’s GitHub a
 
 The `pdf_audit.hosted_links` field records only page numbers and hostnames. A link might cite third-party work, so the tool flags the page for inspection rather than inferring authorship.
 
-<details>
-<summary><strong>Run the CLI: requirements, command and exit codes</strong></summary>
+### Run the CLI
 
 Requires Python 3.9+ and Poppler (`pdfinfo`, `pdffonts`, `pdftotext`). Build the paper first so the PDF and matching log are current. Run the following from the repository root. Replace the example eight-page body limit with the rule for your venue and year.
 
@@ -133,9 +170,9 @@ If only the body counts and the PDF exceeds the limit, confirm the body length a
 
 [Preflight guide](references/preflight.md) · [Python script](scripts/paper_preflight.py) · [Tests](tests/test_paper_preflight.py)
 
-</details>
-
 **A valid citation key does not verify a claim.** The local CLI runs offline and never executes TeX. For literature checks, optionally use [Academic Paper Search](https://github.com/wp-a/nature-academic-search) and [verify three things separately](references/evidence-review.md#文献核验): bibliographic identity, support for the cited statement, and any corrections or retractions.
+
+**WPIRONMAN** · [API console](https://api.wpironman.top) · [Chat workspace](https://chat.wpironman.top) · [Research tools and skills](https://www.wpironman.top/skills/)
 
 ---
 
