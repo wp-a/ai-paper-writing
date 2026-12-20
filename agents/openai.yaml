@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 论文写作 · 五维科研叙事"
-  short_description: "用五维科研叙事组织主张、方法和证据，贯通论文写作、润色与审稿"
-  default_prompt: "使用 $ai-paper-writing，根据我给的材料提炼五维科研叙事，写出一句话主张，并指出最需要补证据的地方。"
+  short_description: "讲清研究问题、方法和实验发现，检查论文主张与证据是否一致"
+  default_prompt: "使用 $ai-paper-writing，先用同行能复述的话讲清问题、做法和发现，再用五维科研叙事梳理主线，指出最需要补证据的地方。"

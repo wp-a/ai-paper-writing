@@ -1,7 +1,7 @@
 ---
 name: ai-paper-writing
 description: >-
-  Use when developing or revising AI and machine learning research papers: paper framing, related work, ablation critique, peer review, rebuttal, author response and LaTeX preflight. 适用于五维科研叙事、论文主线、创新性判断、实验论证、图表、学术英文润色、模拟审稿、审稿回复与投稿预检。Excludes general copywriting.
+  Use when drafting or revising AI and ML papers, including jargon-heavy methods, unclear motivation, results that read like logs, peer review, rebuttals and LaTeX preflight. 适用于五维科研叙事、论文主线、创新性判断、相关工作、实验论证、图表、学术英文润色、去 AI 味、模块难懂、模拟审稿、审稿回复与投稿预检。Excludes general copywriting.
 ---
 
 # AI 论文写作 · 五维科研叙事
@@ -14,6 +14,14 @@ description: >-
 
 讲故事时顺向写；核验时从证据倒推。只有现象就写现象，待检验的机制留作假设。五维是推理工具，不限定段落、模块、图表或实验数量。局部编辑时在相关句子里应用即可。
 
+## 先让同行读懂
+
+写概述时，先不用自造缩写，讲清任务难在哪一步，方法用什么信息改变了哪个判断。每个模块先交代为什么需要它、输入来自哪里、输出供谁使用，再讲实现。共享信息的分支分别说用途。公式前说明要算什么，公式后说明结果怎么用。
+
+从日志或表格写结果段，先给发现，再选能支撑它的关键对照。不要逐行报数；必要的不确定性、反例和适用条件紧跟发现。逐句润色或翻译则保留原文数据。
+
+遇到“太晦涩、像 AI、像日志、按组里范文写”或写方法概述时，按[清晰写作](references/clarity.md)处理。只想讨论就指出原句、读者卡在哪、缺哪一步解释，不改文件。交稿前遮住缩写和公式，检查同行能否复述问题、做法与发现。
+
 ## 按请求选入口
 
 无需用户指定模式。只读相关材料。混合任务沿用同一份主张与证据，交付用户要求的成品，不重复输出过程表格。
@@ -22,7 +30,7 @@ description: >-
 |---|---|
 | 选题、创新性 `idea` | 用[五维模板](assets/five-dimension-template.md)的选题句，按[论证与审稿](references/evidence-review.md)比较最接近的解释，给出有依据的贡献和最能区分它们的验证。 |
 | 五维、主线、框架 `story` | 用[五维模板](assets/five-dimension-template.md)填出一句话主张、五维及关键证据缺口。只要空表时给第一节，不附范例。 |
-| 撰写、重构 `write` | 按[五维模板](assets/five-dimension-template.md)贯通章节。按材料选择方法、理论、系统、资源或负结果写法。需迁移实例时看[跨领域拆解](references/transfer.md)。返回稿件。 |
+| 撰写、重构 `write` | 按[五维模板](assets/five-dimension-template.md)贯通章节，按材料选择方法、理论、系统、资源或负结果写法。整稿先理顺方法和证据，再写引言与摘要。需迁移实例时看[跨领域拆解](references/transfer.md)。返回稿件。 |
 | 润色、翻译、压缩 `polish` | 直接给替换文本；保留数值、方向、限定词、引用、公式和 LaTeX 命令。消除空话，保留合理的不确定性。仅当允许时另注实质歧义；不启动整稿审计。 |
 | 图表 `figure` | 用[图表与段落](references/presentation.md)把一个研究问题落实到比较、图形和图注。 |
 | 模拟审稿 `review` | 按[论证与审稿](references/evidence-review.md)报告影响结论的具体位置、异议、依据、最小修正。审阅时默认不改原稿。 |
