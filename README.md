@@ -2,22 +2,35 @@
 
 [![CI](https://github.com/wp-a/ai-paper-writing/actions/workflows/ci.yml/badge.svg)](https://github.com/wp-a/ai-paper-writing/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-19765f)](LICENSE)　**简体中文** · [English](README.en.md) · [快速开始](#快速开始) · [五维模板](assets/five-dimension-template.md) · [投稿预检](#投稿预检)
 
-**把实验记录变成一句经得起审稿人追问的结论。** 这款论文写作 Skill 用五维科研叙事帮你梳理主线、检查消融实验、写英文稿和回复审稿意见。另附独立的 LaTeX 投稿预检工具。
+**让 AI 说人话，把整篇论文讲清楚。**
 
-> [!TIP]
-> **🚀 [WPIRONMAN AI 中转站 · 获取 API Key](https://api.wpironman.top)　｜　[WPIRONMAN Chat · 打开在线工作台](https://chat.wpironman.top)**
+试着遮住论文里所有的模块名。第一次读你论文的同学，还能说清**原来的方法错在哪、你改了哪一步、哪组实验说明这一步有用**吗？
+
+如果英文已经很通顺，组会上却还得靠你从头解释一遍，试试 `ai-paper-writing`。它用[五维科研叙事](#五维科研叙事)帮你把零散的笔记和实验表写成一篇有主线的论文。已有常用的润色工具？可以在逐句润色之前，先用它检查**引言提出的问题，实验到底回答了没有**。
+
+## 为什么选这个 Skill？
+
+看一个虚构的商品检索例子。作者做了两处改动，初稿里只剩下一句听起来很专业的话：
+
+> **初稿**　我们通过属性感知的难例挖掘与多粒度一致性校准，提升了跨模态检索性能。
 >
-> 在编辑器里读代码、写 LaTeX？用中转站接入模型。想先拿一张实验表试试？打开 Chat，贴上数据就能讨论论文主线。两种方式均可选。[接入方法与写作示例 →](#用-wpironman-写论文)
+> **讲清楚之后**　用户搜的是 500 毫升装，排在第一的却是 250 毫升装。同款洗发水的大小瓶在照片里看起来几乎一样。我们从商品标题里读出容量，训练时让模型练习区分同款大小瓶，检索时把容量不符合用户要求的商品往后排。
 
-![消融示例：旧方法换训练集后从 70.0% 升至 71.4%，在同一新训练集上换方法后达到 73.8%。总差距为 3.8 个百分点，同数据比较为 2.4 个百分点。](docs/assets/hero-narrative-showcase.svg)
+读到这里，审稿人很自然会问：**如果检索时已经能按容量调整排名，还需要专门训练吗？** 这个问题决定了整篇论文怎么写。
 
-**B 组改变了摘要的写法。** 它用了新训练集，却保留了旧方法。假设其他条件相同，A 和 C 比的是整套系统，B 和 C 才能单独比较方法。
+| 章节 | 同一条主线如何展开 |
+| --- | --- |
+| 标题与摘要 | **区分相似商品，应该改训练还是改排序？** 摘要直接给出两种做法的对比结果。 |
+| 引言与相关工作 | 图片难以区分两种规格，商品标题却写着容量。已有方法在哪一步利用了这条信息？ |
+| 方法 | 同一份容量信息有两种用途：训练时挑选难例；检索时调整排序，但只对指定了容量的查询生效。 |
+| 实验 | 同一测试集上，正确商品排第一的比例：原系统 70%，只改训练 71%，只改排序 76%，两者都改 76%。 |
+| 结论 | 只改排序就得到了全部 6 个百分点的提升。在此基础上加入训练难例，这次评测没有观察到额外收益。 |
 
-> **初稿**　Our method improves exact match by 3.8 percentage points.
->
-> **改写**　The full system gained 3.8 percentage points in exact match. On the same training data, the new method scored 73.8% versus 71.4% for the baseline.
+英文摘要就可以用这个发现收尾：
 
-**如果你手里只有 A 和 C 呢？** 这时能报告的是整套配置的变化。最值得补的一组实验，就是让旧方法在新训练集上也跑一次。
+> Reranking by size alone raised top-1 accuracy from 70% to 76%. Adding hard negatives during training left accuracy at 76%.
+
+[查看中英文写作示例](references/clarity.md) · [从研究问题写到结论](assets/five-dimension-template.md) · [让图表回答同一个问题](references/presentation.md)
 
 ## 快速开始
 
@@ -26,6 +39,21 @@
 ```bash
 npx skills add wp-a/ai-paper-writing
 ```
+
+**拿自己的论文试一次。** 把下面这段话和引言、方法概述、主结果表一起发给 Agent：
+
+```text
+使用 $ai-paper-writing，先只讨论，不改文件。
+像给第一次参加组会的同学讲解一样，先不用模块缩写，用三句话讲清我的工作。
+然后指出最难跟上的地方。引用原句，说清中间缺了哪一步解释。
+对照实验表：每个设计回答了引言里的哪个问题？哪些结论还缺证据？
+```
+
+再让它成稿：“沿着这条主线重写英文摘要和方法概述。先讲每一步为什么需要，再引入正式名称。保留关键对照和不利结果。”
+
+还没写初稿？从[五维科研叙事模板](assets/five-dimension-template.md)开始。只想润色一段？指定“只给替换稿”，保留数值、公式和引用键。
+
+**可选接入**　[WPIRONMAN AI 中转站](https://api.wpironman.top) · [WPIRONMAN Chat 在线试写](https://chat.wpironman.top) · [接入说明](#用-wpironman-写论文)
 
 <details>
 <summary>也可以用 Git 手动安装</summary>
@@ -39,33 +67,6 @@ git clone https://github.com/wp-a/ai-paper-writing.git ~/.agents/skills/ai-paper
 如需安装到 Claude Code 的个人目录，将目标路径换成 `~/.claude/skills/ai-paper-writing`。写作部分无需安装 LaTeX 或 Poppler。
 
 </details>
-
-**第一轮只需要两行数据。** 复制下面这段到对话框，或换成自己的实验记录：
-
-```text
-使用 $ai-paper-writing，审查这个结论：“新方法让精确匹配率提高了 3.8 个百分点。”
-
-A：旧方法，原训练集，70.0%。
-C：新方法，新训练集，73.8%。
-两组在同一个测试集上评估，其他设置相同。
-
-请给我一句能写进英文摘要的结论、审稿人最可能提出的另一种解释，
-以及只多跑一组实验时，最值得做的对照。
-```
-
-还没有实验结果？直接打开 [五维科研叙事模板](assets/five-dimension-template.md)，先填研究问题和验证计划。
-
-### 模块都写全了，为什么读起来还是很费劲？
-
-试着先遮住模块名。比如“通过多粒度一致性校准优化跨模态表征”，读者很难猜到问题出在哪。换成“同款洗发水的大小瓶看起来几乎一样。用户搜 500 毫升装时，系统可能把 250 毫升装排在前面”，读者就知道接下来为什么要从商品标题里提取容量了。[看完整的中英文教学示例](references/clarity.md)。
-
-```text
-使用 $ai-paper-writing，先只讨论，不改文件。假设你是第一次读这篇论文的同行，
-指出从标题到结论最难跟上的几处。引用原句，说明读者缺哪一步解释。
-检查各模块分别用到什么信息、改变哪个判断，以及哪组实验回答了引言的问题。
-```
-
-需要成稿时，再指定章节和语言。例如：“只重写英文方法概述。先讲困难和分工，把公式留在对应小节。保留正式模块名。”
 
 ## 用 WPIRONMAN 写论文
 
@@ -109,7 +110,19 @@ C：新方法，新训练集，73.8%。
 
 [填写模板与英文摘要示范](assets/five-dimension-template.md) · [推荐系统、视觉、多模态与负结果案例](references/transfer.md) · [证据能支撑哪些英文动词](references/evidence-review.md#证据能承担哪些动词)
 
-### 同一个结果，证据不同，英文该怎么写？
+### 写清楚以后，再看证据够不够
+
+换一个例子。训练数据和方法一起改了，摘要里该报哪个数字？
+
+![消融示例：旧方法换训练集后从 70.0% 升至 71.4%，在同一新训练集上换方法后达到 73.8%。总差距为 3.8 个百分点，同数据比较为 2.4 个百分点。](docs/assets/hero-narrative-showcase.svg)
+
+**B 组改变了摘要的写法。** 它用了新训练集，却保留了旧方法。假设其他条件相同，A 和 C 比的是整套系统，B 和 C 才能单独比较方法。
+
+> **初稿**　Our method improves exact match by 3.8 percentage points.
+>
+> **改写**　The full system gained 3.8 percentage points in exact match. On the same training data, the new method scored 73.8% versus 71.4% for the baseline.
+
+**如果你手里只有 A 和 C 呢？** 这时能报告的是整套配置的变化。最值得补的一组实验，就是让旧方法在新训练集上也跑一次。
 
 | 已有材料 | 适合写进论文的句子 | 还缺什么 |
 | --- | --- | --- |

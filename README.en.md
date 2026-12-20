@@ -2,22 +2,35 @@
 
 [![CI](https://github.com/wp-a/ai-paper-writing/actions/workflows/ci.yml/badge.svg)](https://github.com/wp-a/ai-paper-writing/actions/workflows/ci.yml) [![MIT License](https://img.shields.io/badge/license-MIT-19765f)](LICENSE)　[简体中文](README.md) · **English** · [Quick start](#quick-start) · [Five dimensions](#five-dimensions) · [LaTeX preflight](#latex-preflight)
 
-**Turn experiment logs into a claim you can defend.** An agent skill for framing AI research, checking ablations, drafting papers and answering reviewers. Includes a standalone LaTeX preflight CLI.
+**Write a paper your peers can explain in their own words.**
 
-> [!TIP]
-> **🚀 [WPIRONMAN AI Gateway · Get an API key](https://api.wpironman.top)　｜　[WPIRONMAN Chat · Open the workspace](https://chat.wpironman.top)**
+Cover up the module names. Can someone new to your project still tell you **where the old approach fails, what you changed and which experiment shows it helped**?
+
+If the prose reads smoothly but you still have to explain the whole paper at lab meetings, try `ai-paper-writing`. It uses [five questions](#five-dimensions) to turn scattered notes and results into a coherent paper. Already have a favorite editing tool? Use this skill before the line edit to check **whether the experiments answer the question in your introduction**.
+
+## Why choose this skill?
+
+Consider a fictional product search study. Two concrete design choices have disappeared into one polished sentence:
+
+> **Draft**　We improve cross-modal retrieval through attribute-aware hard negative mining and multi-granularity consistency calibration.
 >
-> Use the gateway to work with code and LaTeX in your editor, or open Chat to try the example with just a results table. Optional for both workflows. [Setup and writing prompts →](#write-with-wpironman)
+> **Revision**　A shopper asks for 500 ml of shampoo, but the 250 ml bottle ranks first. The two sizes look almost identical in photos. We extract sizes from product titles and use them twice: to pair lookalike bottles of different sizes during training, and to move size mismatches down the list at search time.
 
-![Illustrative ablation: the baseline rises from 70.0% to 71.4% on the new training set. The new method scores 73.8% on that same set. The full system gains 3.8 points; the matched comparison shows 2.4.](docs/assets/hero-narrative-showcase-en.svg)
+Now a reviewer can ask a useful question: **If you can rerank by size at search time, do you need to change training at all?** That question gives the whole paper a structure.
 
-**One row changes the abstract.** Run B pairs the old method with the new training set. If all other settings match, you can now report two distinct comparisons.
+| Section | How the argument develops |
+| --- | --- |
+| Title and abstract | **Training or reranking for visually similar products?** The abstract gives the result of that comparison. |
+| Introduction and related work | The photos look alike, but the product titles state the size. Where do existing methods use that information? |
+| Method | Both steps use the same sizes extracted from titles. Training uses them to select hard negatives. Reranking applies only when the query specifies a size. |
+| Experiments | Top-1 accuracy on the same test set: baseline 70%, training alone 71%, reranking alone 76%, both 76%. |
+| Conclusion | Reranking alone achieved the full six-point gain. This evaluation found no additional gain from hard negatives once reranking was in place. |
 
-> **Draft**　Our method improves exact match by 3.8 percentage points.
->
-> **Revision**　The full system gained 3.8 percentage points in exact match. On the same training data, the new method scored 73.8% versus 71.4% for the baseline.
+Now the abstract can close with a concrete finding:
 
-**What if you only ran A and C?** Report the difference between the two systems. If you have the budget for one more run, try the baseline on the new training set.
+> Reranking by size alone raised top-1 accuracy from 70% to 76%. Adding hard negatives during training left accuracy at 76%.
+
+[Worked example](references/clarity.md) · [Full-paper worksheet](assets/five-dimension-template.md) · [Figures and results](references/presentation.md)
 
 ## Quick start
 
@@ -26,6 +39,22 @@ Install with the [skills CLI](https://github.com/vercel-labs/skills) for a compa
 ```bash
 npx skills add wp-a/ai-paper-writing
 ```
+
+**Try it on your own draft.** Paste this prompt alongside your introduction, method overview and main results table:
+
+```text
+Use $ai-paper-writing for discussion only. Do not edit files.
+Explain my work in three sentences to a new lab member without using module acronyms.
+Quote the passage where the argument is hardest to follow. What step is missing?
+Which question from the introduction does each design choice address?
+Which claims still lack evidence in the results table?
+```
+
+Then ask for prose: “Use that argument to rewrite the English abstract and method overview. Explain why each step is needed before naming it. Keep the key comparison and any negative results.”
+
+No draft yet? Start with the [research worksheet](assets/five-dimension-template.md). For a single paragraph, ask for “replacement text only” to keep numbers, equations and citation keys intact.
+
+**Optional access**　[WPIRONMAN AI Gateway](https://api.wpironman.top) · [WPIRONMAN Chat](https://chat.wpironman.top) · [Setup instructions](#write-with-wpironman)
 
 <details>
 <summary>Install manually with Git</summary>
@@ -39,35 +68,6 @@ git clone https://github.com/wp-a/ai-paper-writing.git ~/.agents/skills/ai-paper
 For a personal Claude Code installation, use `~/.claude/skills/ai-paper-writing` as the destination instead. The writing workflows do not require LaTeX or Poppler.
 
 </details>
-
-**Try it with two rows.** Paste this prompt into your agent, or substitute your own results:
-
-```text
-Use $ai-paper-writing to check this claim:
-“Our method improves exact match by 3.8 percentage points.”
-
-A: baseline, original training set, 70.0%.
-C: new method, new training set, 73.8%.
-Both use the same test set. All other settings match.
-
-Give me one sentence for the abstract, the strongest alternative
-explanation a reviewer could raise, and the one control to run next.
-```
-
-Still planning your study? Start with the research question and the test that could change your mind. The [fillable worksheet](assets/five-dimension-template.md) has Chinese guidance and English abstract examples.
-
-### Why is the method hard to follow?
-
-Hide the module names. “Multi-granularity consistency calibration” gives readers little reason to care. “The 250 ml and 500 ml bottles look almost identical, so an image search can rank the wrong size first” explains why the model might need the size in the product title. [See the worked example in Chinese with an English method overview](references/clarity.md).
-
-```text
-Use $ai-paper-writing to read this paper as a colleague new to the project.
-Discuss only; do not edit files. Quote the passages where the argument skips
-a step and explain what is missing. What information does each module use,
-what decision does it change, and which experiment answers the opening question?
-```
-
-For a rewrite, specify the section and language: “Rewrite only the English method overview. Explain the problem and each module’s role. Keep the official names and leave equations in the detailed sections.”
 
 ## Write with WPIRONMAN
 
@@ -111,7 +111,19 @@ Draft from question to conclusion. **Review in reverse.** If a rival explanation
 
 [Worksheet and sample abstract](assets/five-dimension-template.md) · [Examples across research areas](references/transfer.md) · [Matching verbs to evidence](references/evidence-review.md#证据能承担哪些动词)
 
-### How much can you say with the evidence you have?
+### Which number belongs in the abstract?
+
+Here is a different example. Both the training data and the method changed. How much of the gain can you attribute to the method?
+
+![Illustrative ablation: the baseline rises from 70.0% to 71.4% on the new training set. The new method scores 73.8% on that same set. The full system gains 3.8 points; the matched comparison shows 2.4.](docs/assets/hero-narrative-showcase-en.svg)
+
+**One row changes the abstract.** Run B pairs the old method with the new training set. If all other settings match, you can now report two distinct comparisons.
+
+> **Draft**　Our method improves exact match by 3.8 percentage points.
+>
+> **Revision**　The full system gained 3.8 percentage points in exact match. On the same training data, the new method scored 73.8% versus 71.4% for the baseline.
+
+**What if you only ran A and C?** Report the difference between the two systems. If you have the budget for one more run, try the baseline on the new training set.
 
 | Evidence | Sentence for the paper | What remains open |
 | --- | --- | --- |
