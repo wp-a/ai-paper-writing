@@ -4,6 +4,11 @@
 
 **把实验记录变成一句经得起审稿人追问的结论。** 这款论文写作 Skill 用五维科研叙事帮你梳理主线、检查消融实验、写英文稿和回复审稿意见。另附独立的 LaTeX 投稿预检工具。
 
+> [!TIP]
+> **🚀 [WPIRONMAN AI 中转站 · 获取 API Key](https://api.wpironman.top)　｜　[WPIRONMAN Chat · 打开在线工作台](https://chat.wpironman.top)**
+>
+> 在编辑器里读代码、写 LaTeX？用中转站接入模型。想先拿一张实验表试试？打开 Chat，贴上数据就能讨论论文主线。两种方式均可选。[接入方法与写作示例 →](#用-wpironman-写论文)
+
 ![消融示例：旧方法换训练集后从 70.0% 升至 71.4%，在同一新训练集上换方法后达到 73.8%。总差距为 3.8 个百分点，同数据比较为 2.4 个百分点。](docs/assets/hero-narrative-showcase.svg)
 
 **B 组改变了摘要的写法。** 它用了新训练集，却保留了旧方法。假设其他条件相同，A 和 C 比的是整套系统，B 和 C 才能单独比较方法。
@@ -50,6 +55,32 @@ C：新方法，新训练集，73.8%。
 
 还没有实验结果？直接打开 [五维科研叙事模板](assets/five-dimension-template.md)，先填研究问题和验证计划。
 
+## 用 WPIRONMAN 写论文
+
+**论文写到一半，最费时间的是把代码、实验表和审稿意见重新讲一遍。** 根据材料放在哪里，选一个工作方式：
+
+| 你的场景 | 推荐入口 | 具体怎么用 |
+| --- | --- | --- |
+| 代码、实验日志和 LaTeX 在同一个项目里 | **[WPIRONMAN AI 中转站](https://api.wpironman.top)** | 在控制台创建 API Key，选择可用模型，在支持自定义模型服务的客户端配置连接。安装本 Skill 后，指定要比对的文件，让 Agent 从摘要数字追到表格和实验配置。 |
+| 手里只有 PDF、截图或一段审稿意见 | **[WPIRONMAN Chat 在线工作台](https://chat.wpironman.top)** | 选择支持相应文件的模型，上传材料或粘贴原文。在同一对话里先找证据，再调整论点，最后压缩成限字回复。[图文教程](https://www.wpironman.top/2026/07/wpironman-chat-launch-guide/) |
+
+**接入 API：** 在兼容 OpenAI 接口的客户端中，将 Base URL 填为 `https://api.wpironman.top/v1`，API Key 填控制台创建的密钥，Model 填当前可用的模型 ID。具体协议按客户端和模型选择。密钥保存在客户端；Skill 和本地预检脚本都不读取你的中转密钥。
+
+**用浏览器试写：** 无需在网页中安装 Skill。把下面的中文指令和一张实验表一起发给 [WPIRONMAN Chat](https://chat.wpironman.top)，再接着追问。网页使用你提供的材料，读取本地项目请用已配置的 Agent。
+
+```text
+第一轮：只看这张表，写出最强的一句英文结论。列出它依赖的行号、
+对照条件和差值。只要两组同时改了数据和算法，就明确指出来。
+
+第二轮：站在审稿人角度，提出另一种同样能解释结果的原因。
+如果预算只够补一组实验，具体固定什么，改变什么？
+
+第三轮：把现有证据写成 80 词以内的英文回复。
+把未验证的推测留在正文之外，不要承诺还没做的实验。
+```
+
+已有模型服务也可以直接使用本 Skill。搭配 [Academic Paper Search](https://github.com/wp-a/nature-academic-search) 时，先查最接近的工作、核对题录，再把原文证据带回写作任务。
+
 ## 五维科研叙事
 
 **答案明明在上下文里，为什么换个位置就答错了？** 以[长上下文研究](https://aclanthology.org/2024.tacl-1.9/)为例，看看一个观察如何展开成论文主线。
@@ -66,6 +97,16 @@ C：新方法，新训练集，73.8%。
 
 [填写模板与英文摘要示范](assets/five-dimension-template.md) · [推荐系统、视觉、多模态与负结果案例](references/transfer.md) · [证据能支撑哪些英文动词](references/evidence-review.md#证据能承担哪些动词)
 
+### 同一个结果，证据不同，英文该怎么写？
+
+| 已有材料 | 适合写进论文的句子 | 还缺什么 |
+| --- | --- | --- |
+| 只有 A、C 两行 | *The full configuration gained 3.8 percentage points.* | 同时换了方法和数据，不能拆分贡献。 |
+| 有 B、C，同一训练集且其余条件相同 | *On the new training set, changing the method raised exact match by 2.4 points.* | 原训练集上是否也有效？还缺“新方法＋原训练集”。 |
+| 另发现检索命中率也上升 | *The gain is consistent with improved retrieval.* | 两个指标同向变化，仍需检验中间机制。 |
+
+把第一行写成第三行，读者会追问机制；把第二行只写成第一行，又埋没了你已经做过的对照。五维叙事的作用就是把最能回答质疑的那一条证据放进摘要。
+
 ## 八种用法
 
 直接说你要的结果即可。[技能入口](SKILL.md)会按任务选用参考材料。只润色一段时，直接返回替换文本。
@@ -81,8 +122,7 @@ C：新方法，新训练集，73.8%。
 | `rebuttal`　用表里的数据回复 R2，限 60 词。 | [按编号回应的英文草稿](references/evidence-review.md#作者回复) |
 | `preflight`　检查匿名稿、页数与引用。 | 脚本报告、需人工核对的项目和未完成项 |
 
-<details>
-<summary><strong>看看同一组消融数据如何回复 Reviewer 2</strong></summary>
+### 同一组消融数据，如何回复 Reviewer 2？
 
 > **R2.** Could the gain come entirely from the change in training data?
 
@@ -93,8 +133,6 @@ C：新方法，新训练集，73.8%。
 **缺 B 组时**，保留已有发现，准确说明无法区分的因素：
 
 > **R2.** A and C differ in both method and training data. The 3.8-point gain describes the full configuration. This comparison alone cannot rule out the change in training data as the sole explanation.
-
-</details>
 
 ## 投稿预检
 
@@ -110,8 +148,7 @@ PDF 上写着 **Anonymous Repository**，点进去却是带团队名的 GitHub �
 
 `pdf_audit.hosted_links` 只记页码和域名。第三方仓库也可能命中，因此提示你回到原页判断，不会仅凭域名判定泄露身份。
 
-<details>
-<summary><strong>运行 CLI：依赖、完整命令和退出码</strong></summary>
+### 运行 CLI
 
 需要 Python 3.9+ 和 Poppler（`pdfinfo`、`pdffonts`、`pdftotext`）。先用论文项目自己的方式编译，确保 PDF 与同名日志是最新的。以下命令从本仓库根目录执行，示例正文上限为 8 页，请按当届规则调整。
 
@@ -132,9 +169,9 @@ python3 scripts/paper_preflight.py audit \
 
 [查看预检说明](references/preflight.md) · [阅读脚本](scripts/paper_preflight.py) · [查看测试](tests/test_paper_preflight.py)
 
-</details>
-
 **引用键存在，论文就引用对了吗？** 本地脚本只做静态检查，不编译、不联网。需要查文献时，可搭配 [Academic Paper Search](https://github.com/wp-a/nature-academic-search)，分别核对[条目信息、原文是否支持论点、是否有更正或撤稿通知](references/evidence-review.md#文献核验)。
+
+**继续使用 WPIRONMAN**　[中转站控制台](https://api.wpironman.top) · [在线工作台](https://chat.wpironman.top) · [科研工具与 Skills](https://www.wpironman.top/skills/)
 
 ---
 

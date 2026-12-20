@@ -37,8 +37,6 @@ class SkillArtifactTests(unittest.TestCase):
         en = (ROOT / "README.en.md").read_text(encoding="utf-8")
         self.assertIn("[English](README.en.md)", zh)
         self.assertIn("[简体中文](README.md)", en)
-        self.assertNotIn("wpironman.top", zh.lower())
-        self.assertNotIn("wpironman.top", en.lower())
         for svg_rel in (
             "docs/assets/hero-narrative-showcase.svg",
             "docs/assets/hero-narrative-showcase-en.svg",
@@ -46,6 +44,15 @@ class SkillArtifactTests(unittest.TestCase):
             svg_path = ROOT / svg_rel
             self.assertTrue(svg_path.is_file(), f"Missing SVG: {svg_rel}")
             ET.parse(svg_path)
+
+    def test_optional_gateway_and_chat_links_visible_before_demo(self) -> None:
+        for filename, marker in (("README.md", "可选"), ("README.en.md", "Optional")):
+            with self.subTest(filename=filename):
+                readme = (ROOT / filename).read_text(encoding="utf-8")
+                intro = readme.split("docs/assets/hero-", 1)[0].split("<details>", 1)[0]
+                self.assertIn("](https://api.wpironman.top)", intro)
+                self.assertIn("](https://chat.wpironman.top)", intro)
+                self.assertIn(marker, intro)
 
 
 class PaperPreflightUnitTests(unittest.TestCase):
