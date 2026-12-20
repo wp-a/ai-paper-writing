@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 540" width="1120" height="540" role="img" aria-label="AI Paper Writing 五维科研叙事 — 从平庸八股初稿到顶会可证伪论文的实测蜕变">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="45%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect width="1120" height="540" rx="18" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1120" height="5" rx="2.5" fill="url(#accentBar)"/>
+
+  <!-- Window Header -->
+  <rect x="32" y="24" width="12" height="12" rx="6" fill="#ef4444"/>
+  <rect x="50" y="24" width="12" height="12" rx="6" fill="#f59e0b"/>
+  <rect x="68" y="24" width="12" height="12" rx="6" fill="#10b981"/>
+  <text x="96" y="35" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">AI PAPER WRITING · 五维科研叙事与双盲投稿审计对比 (BEFORE vs AFTER)</text>
+  <rect x="896" y="18" width="192" height="24" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="992" y="34" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">FALSIFIABLE &amp; BLIND-SAFE</text>
+
+  <!-- Left Column: Weak Draft -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="58" width="496" height="422" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+  </g>
+  <text x="54" y="88" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="16" font-weight="700">❌ 普通大模型 / 新手初稿（顶会秒拒四大重灾区）</text>
+  <line x1="52" y1="102" x2="508" y2="102" stroke="#334155" stroke-width="1"/>
+
+  <!-- Weak 1 -->
+  <rect x="50" y="116" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="126" width="96" height="19" rx="4" fill="#7f1d1d"/>
+  <text x="110" y="139" text-anchor="middle" fill="#fecaca" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700">拼模块八股文</text>
+  <text x="168" y="139" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">"We propose a novel PosGateFormer..."</text>
+  <text x="64" y="161" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">只讲“加了什么模块、刷了多少分”，拿掉新造缩写后毫无科学洞见</text>
+  <text x="64" y="180" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Reviewer #2: "Incremental A+B engineering; limited novelty."</text>
+
+  <!-- Weak 2 -->
+  <rect x="50" y="206" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="216" width="96" height="19" rx="4" fill="#7c2d12"/>
+  <text x="110" y="229" text-anchor="middle" fill="#fed7aa" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700">混淆消融归因</text>
+  <text x="168" y="229" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">"Outperforms baseline by +4.2%!"</text>
+  <text x="64" y="251" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">同时改了算法、上下文长度与训练预算，却把涨点全归功于新模块</text>
+  <text x="64" y="270" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Reviewer #1: "Unfair comparison — gain may come from extra budget."</text>
+
+  <!-- Weak 3 -->
+  <rect x="50" y="296" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="306" width="96" height="19" rx="4" fill="#713f12"/>
+  <text x="110" y="319" text-anchor="middle" fill="#fef08a" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700">因果过度声称</text>
+  <text x="168" y="319" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">"This proves LLMs understand..."</text>
+  <text x="64" y="341" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">把单一数据集的指标同向变化，用润色词硬吹成“证明了普适机制”</text>
+  <text x="64" y="360" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Reviewer #3: "Severe overclaiming beyond tested scope."</text>
+
+  <!-- Weak 4 -->
+  <rect x="50" y="386" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="396" width="96" height="19" rx="4" fill="#881337"/>
+  <text x="110" y="409" text-anchor="middle" fill="#fecdd3" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700">双盲隐蔽泄密</text>
+  <text x="168" y="409" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">\href{github.com/my-lab}{Anon Repo}</text>
+  <text x="64" y="431" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">表面文字写了 Anonymous，PDF 底层超链接或元数据仍残留作者实名</text>
+  <text x="64" y="450" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">AC Verdict: "Desk Rejected — Double-blind policy violation."</text>
+
+  <!-- Center Arrow -->
+  <circle cx="560" cy="269" r="20" fill="#2563eb"/>
+  <text x="560" y="275" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">→</text>
+
+  <!-- Right Column: 5D Narrative -->
+  <g filter="url(#cardShadow)">
+    <rect x="592" y="58" width="496" height="422" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  </g>
+  <text x="614" y="88" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="16" font-weight="700">✅ ai-paper-writing 五维重构 + 双盲预检闭环</text>
+  <line x1="612" y1="102" x2="1068" y2="102" stroke="#334155" stroke-width="1"/>
+
+  <!-- Strong 1 -->
+  <rect x="610" y="116" width="460" height="78" rx="8" fill="#172554" fill-opacity="0.55" stroke="#3b82f6" stroke-width="1.3"/>
+  <rect x="622" y="126" width="110" height="20" rx="4" fill="#2563eb"/>
+  <text x="677" y="140" text-anchor="middle" fill="#ffffff" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700">① 质疑 → ② 问题</text>
+  <text x="742" y="140" fill="#93c5fd" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">剥离包装词，让科学矛盾当主角</text>
+  <text x="622" y="161" fill="#dbeafe" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">挑战隐含前提：“塞得进 128K 窗口 ≠ 能稳定利用任意位置的证据”</text>
+  <text x="622" y="180" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">去掉模块名与最高分后，读者依然能带走一条可检验的新判断</text>
+
+  <!-- Strong 2 -->
+  <rect x="610" y="206" width="460" height="78" rx="8" fill="#042f2e" fill-opacity="0.65" stroke="#14b8a6" stroke-width="1.3"/>
+  <rect x="622" y="216" width="110" height="20" rx="4" fill="#0d9488"/>
+  <text x="677" y="230" text-anchor="middle" fill="#ffffff" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700">③ 原理 → ④ 对决</text>
+  <text x="742" y="230" fill="#5eead4" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">正面击穿替代解释 (H vs H′)</text>
+  <text x="622" y="251" fill="#ccfbf1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">锁死总长度与训练预算仅移动证据位置，正面排除“算力/数据量”干扰</text>
+  <text x="622" y="270" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">同步绑定反证条件：若各位置表现无差异，即撤回位置敏感性主张</text>
+
+  <!-- Strong 3 -->
+  <rect x="610" y="296" width="460" height="78" rx="8" fill="#1e1b4b" fill-opacity="0.6" stroke="#8b5cf6" stroke-width="1.3"/>
+  <rect x="622" y="306" width="110" height="20" rx="4" fill="#7c3aed"/>
+  <text x="677" y="320" text-anchor="middle" fill="#ffffff" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="700">⑤ 边界 + 动词锁</text>
+  <text x="742" y="320" fill="#c4b5fd" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">证据等级严格绑定英文谓词 + 精准 Rebuttal</text>
+  <text x="622" y="341" fill="#ede9fe" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">严格区分 observed / consistent with / favors H over H′，绝不越界吹嘘</text>
+  <text x="622" y="360" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">逆向核验 ⑤→④→③→②→① + 作者回复模式，不乱许诺未做实验</text>
+
+  <!-- Strong 4 -->
+  <rect x="610" y="386" width="460" height="78" rx="8" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="1.4"/>
+  <rect x="622" y="396" width="110" height="20" rx="4" fill="#059669"/>
+  <text x="677" y="410" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800">PREFLIGHT</text>
+  <text x="742" y="410" fill="#6ee7b7" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700">零编译双盲排雷 + 撤稿引文联动审计</text>
+  <text x="622" y="431" fill="#d1fae5" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">pdfinfo -url 穿透检测 PDF 隐藏 GitHub/HF 链接、作者元数据与未嵌字体</text>
+  <text x="622" y="450" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">可选联动 nature-academic-search 拦截假 DOI 与 Retraction 撤稿论文</text>
+
+  <!-- Bottom Bar -->
+  <text x="36" y="514" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">8 Workflows: idea · story · write · polish · figure · review · rebuttal · preflight (37-line progressive core)</text>
+  <text x="1084" y="514" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">github.com/wp-a/ai-paper-writing</text>
+</svg>

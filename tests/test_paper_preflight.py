@@ -30,11 +30,22 @@ class SkillArtifactTests(unittest.TestCase):
         for rel_link in re.findall(r"\]\(((?:references|assets)/[^)#]+)", content):
             self.assertTrue((ROOT / rel_link).is_file(), f"Missing target: {rel_link}")
 
-    def test_bilingual_readmes_cross_link(self) -> None:
+    def test_bilingual_readmes_cross_link_and_embed_valid_svg_showcases(self) -> None:
+        import xml.etree.ElementTree as ET
+
         zh = (ROOT / "README.md").read_text(encoding="utf-8")
         en = (ROOT / "README.en.md").read_text(encoding="utf-8")
         self.assertIn("[English](README.en.md)", zh)
         self.assertIn("[简体中文](README.md)", en)
+        self.assertNotIn("wpironman.top", zh.lower())
+        self.assertNotIn("wpironman.top", en.lower())
+        for svg_rel in (
+            "docs/assets/hero-narrative-showcase.svg",
+            "docs/assets/hero-narrative-showcase-en.svg",
+        ):
+            svg_path = ROOT / svg_rel
+            self.assertTrue(svg_path.is_file(), f"Missing SVG: {svg_rel}")
+            ET.parse(svg_path)
 
 
 class PaperPreflightUnitTests(unittest.TestCase):

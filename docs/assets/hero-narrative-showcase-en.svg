@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 540" width="1120" height="540" role="img" aria-label="AI Paper Writing — From formulaic module-stacking drafts to falsifiable ML papers">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="45%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#020617" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="540" rx="18" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1120" height="5" rx="2.5" fill="url(#accentBar)"/>
+
+  <rect x="32" y="24" width="12" height="12" rx="6" fill="#ef4444"/>
+  <rect x="50" y="24" width="12" height="12" rx="6" fill="#f59e0b"/>
+  <rect x="68" y="24" width="12" height="12" rx="6" fill="#10b981"/>
+  <text x="96" y="35" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="0.4">AI PAPER WRITING · FIVE-DIMENSION SCIENTIFIC NARRATIVE &amp; SUBMISSION AUDIT</text>
+  <rect x="896" y="18" width="192" height="24" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="992" y="34" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">FALSIFIABLE &amp; BLIND-SAFE</text>
+
+  <!-- Left Column -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="58" width="496" height="422" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
+  </g>
+  <text x="54" y="88" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700">❌ Generic LLM Paper Draft (Top 4 Rejection Triggers)</text>
+  <line x1="52" y1="102" x2="508" y2="102" stroke="#334155" stroke-width="1"/>
+
+  <rect x="50" y="116" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="126" width="108" height="19" rx="4" fill="#7f1d1d"/>
+  <text x="116" y="139" text-anchor="middle" fill="#fecaca" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">MODULE JARGON</text>
+  <text x="180" y="139" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">"We propose a novel PosGateFormer..."</text>
+  <text x="64" y="161" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">Stacks modules &amp; adjectives; zero takeaway once the acronym is removed.</text>
+  <text x="64" y="180" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Reviewer #2: "Incremental A+B engineering; limited insight."</text>
+
+  <rect x="50" y="206" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="216" width="108" height="19" rx="4" fill="#7c2d12"/>
+  <text x="116" y="229" text-anchor="middle" fill="#fed7aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">CONFOUNDED</text>
+  <text x="180" y="229" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">"Outperforms baseline by +4.2%!"</text>
+  <text x="64" y="251" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">Changes objective, context length &amp; compute at once, crediting the module.</text>
+  <text x="64" y="270" fill="#fb923c" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Reviewer #1: "Gain could simply come from extra data/compute."</text>
+
+  <rect x="50" y="296" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="306" width="108" height="19" rx="4" fill="#713f12"/>
+  <text x="116" y="319" text-anchor="middle" fill="#fef08a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">OVERCLAIMING</text>
+  <text x="180" y="319" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">"This proves LLMs understand..."</text>
+  <text x="64" y="341" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">Polishes single-run correlations into sweeping causal mechanism claims.</text>
+  <text x="64" y="360" fill="#facc15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Reviewer #3: "Claims far exceed experimental evidence."</text>
+
+  <rect x="50" y="386" width="460" height="78" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+  <rect x="62" y="396" width="108" height="19" rx="4" fill="#881337"/>
+  <text x="116" y="409" text-anchor="middle" fill="#fecdd3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">BLIND LEAK</text>
+  <text x="180" y="409" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">\href{github.com/my-lab}{Anon Repo}</text>
+  <text x="64" y="431" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">Visible label says Anonymous, but hidden PDF URI &amp; metadata leak authors.</text>
+  <text x="64" y="450" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">AC Verdict: "Desk Rejected — Double-blind policy violation."</text>
+
+  <!-- Arrow -->
+  <circle cx="560" cy="269" r="20" fill="#2563eb"/>
+  <text x="560" y="275" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">→</text>
+
+  <!-- Right Column -->
+  <g filter="url(#cardShadow)">
+    <rect x="592" y="58" width="496" height="422" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  </g>
+  <text x="614" y="88" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700">✅ ai-paper-writing 5D Narrative + Preflight Audit</text>
+  <line x1="612" y1="102" x2="1068" y2="102" stroke="#334155" stroke-width="1"/>
+
+  <rect x="610" y="116" width="460" height="78" rx="8" fill="#172554" fill-opacity="0.55" stroke="#3b82f6" stroke-width="1.3"/>
+  <rect x="622" y="126" width="108" height="20" rx="4" fill="#2563eb"/>
+  <text x="676" y="140" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1–2 PREMISE</text>
+  <text x="740" y="140" fill="#93c5fd" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Challenge the Premise, Center the Problem</text>
+  <text x="622" y="161" fill="#dbeafe" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">"Accepting 128K tokens ≠ reliably using evidence placed in the middle."</text>
+  <text x="622" y="180" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Strip module names &amp; top scores → verify transferable scientific insight</text>
+
+  <rect x="610" y="206" width="460" height="78" rx="8" fill="#042f2e" fill-opacity="0.65" stroke="#14b8a6" stroke-width="1.3"/>
+  <rect x="622" y="216" width="108" height="20" rx="4" fill="#0d9488"/>
+  <text x="676" y="230" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3–4 H vs H′</text>
+  <text x="740" y="230" fill="#5eead4" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Decisive Controls Against Rival Explanations</text>
+  <text x="622" y="251" fill="#ccfbf1" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">Hold length &amp; compute fixed while moving evidence position; define falsifier.</text>
+  <text x="622" y="270" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Explicitly separate H (position bias) from H′ (data/compute budget)</text>
+
+  <rect x="610" y="296" width="460" height="78" rx="8" fill="#1e1b4b" fill-opacity="0.6" stroke="#8b5cf6" stroke-width="1.3"/>
+  <rect x="622" y="306" width="108" height="20" rx="4" fill="#7c3aed"/>
+  <text x="676" y="320" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">5 SCOPE &amp; VERBS</text>
+  <text x="740" y="320" fill="#c4b5fd" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Calibrated Verbs + Surgical Rebuttal Mode</text>
+  <text x="622" y="341" fill="#ede9fe" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">Lock verbs to evidence tier: observed / consistent with / favors H over H′.</text>
+  <text x="622" y="360" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Reverse audit (5→1) + Rebuttal routing with zero unrun-experiment promises</text>
+
+  <rect x="610" y="386" width="460" height="78" rx="8" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="1.4"/>
+  <rect x="622" y="396" width="108" height="20" rx="4" fill="#059669"/>
+  <text x="676" y="410" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="800">PREFLIGHT</text>
+  <text x="740" y="410" fill="#6ee7b7" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Zero-Compile Anonymity &amp; Retraction Check</text>
+  <text x="622" y="431" fill="#d1fae5" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="12">pdfinfo -url catches hidden GitHub/HF URIs, Author metadata &amp; unembedded fonts.</text>
+  <text x="622" y="450" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Optional nature-academic-search synergy blocks fake DOIs &amp; retractions</text>
+
+  <text x="36" y="514" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">8 Workflows: idea · story · write · polish · figure · review · rebuttal · preflight (37-line progressive core)</text>
+  <text x="1084" y="514" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">github.com/wp-a/ai-paper-writing</text>
+</svg>
